@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Advisory - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <h1>AI-Based Farmer Advisory System</h1>
+    <div class="top-actions">
+      <select id="languageSelect" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+        <option value="pa">ਪੰਜਾਬੀ</option>
+      </select>
+      <button onclick="openProfile()">Profile</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <h3>Menu</h3>
+      <ul>
+        <li onclick="showSection('weather')">🌦 Weather</li>
+        <li onclick="showSection('pest')">🐛 Pest Control</li>
+        <li onclick="showSection('market')">📊 Market Prices</li>
+        <li onclick="showSection('subsidy')">💰 Subsidies</li>
+        <li onclick="showSection('query')">🤖 AI Query</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <h2 id="welcomeMsg">Welcome, Farmer!</h2>
+
+      <section id="weather" class="section"> 
+        <h3 id="weatherTitleWidget">🌦 Weather Update</h3>
+        <p id="weatherTextWidget">Loading weather...</p>
+      </section>
+
+      <section id="pest" class="section" style="display:none;">
+        <h3>Pest Control</h3>
+        <p>Tips will appear here.</p>
+            <p><h1>🌾 General Tips</h1>
+
+Crop Rotation → Rotate crops every season to break pest cycles.<br>
+
+Clean Fields → Remove weeds and crop residues where pests breed.<br>
+
+Healthy Soil → Use organic manure/compost to strengthen plants naturally.<br>
+
+Balanced Irrigation → Avoid over-watering, as it encourages pest growth.</p>
+
+<p><h1>🐛 Common Pests & Control Methods</h1>
+1. Aphids (soft-bodied insects)
+
+Spray neem oil solution (5 ml neem oil + 1 liter water).
+
+Encourage ladybugs (natural predator).<br>
+
+2. Caterpillars
+
+Hand-pick caterpillars in small farms.
+
+Spray Bt (Bacillus thuringiensis) bio-pesticide.<br>
+
+3. Whiteflies
+
+Use yellow sticky traps to catch them.
+
+Spray soap water (1 tablespoon liquid soap + 1 liter water).<br>
+
+4. Locusts / Grasshoppers
+
+Spray neem extract (natural deterrent).
+
+Dig trenches to stop movement.<br>
+
+5. Fruit Borers
+
+Collect and destroy infested fruits.
+
+Use pheromone traps.</p>
+
+<p><h1>🌱 Eco-Friendly Pest Control</h1>
+
+Grow marigold, basil, or garlic near crops (repels insects).<br>
+
+Introduce natural enemies (ladybirds, spiders, wasps).<br>
+
+Use ash or turmeric powder on plants to deter small insects.
+        </p>
+      </section>
+
+      <section id="market" class="section" style="display:none;">
+        <h3 id="marketTitleWidget">💰 Market Prices</h3>
+       
+        <div class="button-container">
+  <a href="coconut.html" target="_blank"><button onclick="showInfo('Coconut')">Coconut</button></a>
+  <button onclick="showInfo('Rice')">Rice</button>
+  <button onclick="showInfo('Maize')">Maize</button>
+  <button onclick="showInfo('Onion')">Onion</button>
+  <button onclick="showInfo('Rubber')">Rubber</button>
+</div>
+      </section>
+
+      <section id="subsidy" class="section" style="display:none;">
+       
+        <p><section id="subsidies">
+       <h2>Government Subsidies</h2>
+  <ul>
+    <li><strong>PM-Kisan:</strong> ₹6,000/year in 3 installments.</li>
+    <li><strong>PMFBY:</strong> Crop insurance for natural calamities.</li>
+    <li><strong>Fertilizer Subsidy:</strong> Reduced cost of fertilizers.</li>
+    <li><strong>Farm Equipment Subsidy:</strong> Up to 50% for tractors & harvesters.</li>
+    <li><strong>Soil Health Card:</strong> Free soil testing & fertilizer guidance.</li>
+  </ul>
+</section>
+</p>
+      </section>
+
+      <!-- AI Query Section -->
+      <section id="query" class="section" style="display:none;">
+        <h3>Ask Your Query</h3>
+        <textarea id="farmerQuery" placeholder="Type your question..."></textarea>
+        <button onclick="getAIResponse()">Get Advice</button>
+        <div id="aiResponse" class="response-box"></div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar">
+      <h3>Quick Info</h3>
+      <p>🌱 Best Crop: Wheat</p>
+      <p>💧 Irrigation: Moderate</p>
+      <p><button onclick="getAIResponse()">ALERT</button></p> 
+      
+    </aside>
+  </div>
+
+  <!-- Bottom Bar -->
+  <footer class="bottom-bar">
+    <p>&copy; 2025 Farmer Advisory System </p>
+  </footer>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal">
+    <div class="modal-content">
+      <h3>Profile</h3>
+      <label>Name:</label>
+      <input type="text" id="username">
+      <button onclick="saveProfile()">Save</button>
+      
+      <button onclick="closeProfile()" class="danger">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
